@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narrative Quest 🎮</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-container">
+            <div class="loader-book"></div>
+            <h2 class="loading-text">Loading Narrative Quest...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Floating Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Audio Control -->
+    <button id="audio-toggle" class="audio-btn" title="Toggle Sound">
+        🔊
+    </button>
+
+    <!-- Mascot -->
+    <div id="mascot" class="mascot">
+        <div class="mascot-body">
+            <div class="mascot-face">
+                <div class="eyes">
+                    <div class="eye left"></div>
+                    <div class="eye right"></div>
+                </div>
+                <div class="mouth"></div>
+            </div>
+            <div class="antenna">
+                <div class="antenna-ball"></div>
+            </div>
+        </div>
+        <div class="mascot-speech" id="mascot-speech">Welcome! 🌟</div>
+    </div>
+
+    <!-- Cursor Trail -->
+    <div id="cursor-trail"></div>
+
+    <!-- MAIN HOMEPAGE -->
+    <main id="homepage" class="page active">
+        <header class="hero-section">
+            <div class="title-container">
+                <h1 class="main-title" id="main-title">
+                    <span class="title-char">N</span><span class="title-char">a</span><span class="title-char">r</span><span class="title-char">r</span><span class="title-char">a</span><span class="title-char">t</span><span class="title-char">i</span><span class="title-char">v</span><span class="title-char">e</span>
+                    <span class="title-char">Q</span><span class="title-char">u</span><span class="title-char">e</span><span class="title-char">s</span><span class="title-char">t</span>
+                </h1>
+                <p class="subtitle">Master English Narrative Text Through Adventure! 🚀</p>
+            </div>
+
+            <!-- Group Credit -->
+            <div class="group-credit">
+                <div class="credit-card glass">
+                    <span class="credit-icon">👩‍💻</span>
+                    <p class="group-name">Almira, Intan, Grace</p>
+                    <p class="class-name">X PPLG 1</p>
+                </div>
+            </div>
+
+            <!-- Game Mode Cards -->
+            <div class="game-modes">
+                <div class="mode-card glass hover-glow" onclick="navigateTo('verb-quiz-select')">
+                    <div class="mode-icon">⚡</div>
+                    <h3>Verb Quiz</h3>
+                    <p>Test your knowledge of narrative verbs!</p>
+                    <button class="play-btn neon-btn">PLAY NOW</button>
+                </div>
+                <div class="mode-card glass hover-glow" onclick="navigateTo('puzzle-select')">
+                    <div class="mode-icon">🧩</div>
+                    <h3>Fairytale Puzzle</h3>
+                    <p>Arrange story parts in the right order!</p>
+                    <button class="play-btn neon-btn">PLAY NOW</button>
+                </div>
+            </div>
+
+            <!-- Leaderboard Preview -->
+            <div class="leaderboard-section glass">
+                <h2>🏆 High Scores</h2>
+                <div id="leaderboard-list" class="leaderboard-list"></div>
+            </div>
+        </header>
+    </main>
+
+    <!-- LOADING TRANSITION -->
+    <div id="page-transition" class="page-transition">
+        <div class="transition-spinner"></div>
+    </div>
+
+    <!-- VERB QUIZ SECTION -->
+    <section id="verb-quiz-select" class="page">
+        <div class="game-header">
+            <button class="nav-btn back-btn" onclick="navigateTo('homepage')">← Back</button>
+            <h2>⚡ Verb Quiz</h2>
+            <div class="header-controls">
+                <button class="nav-btn home-btn" onclick="navigateTo('homepage')">🏠</button>
+            </div>
+        </div>
+        <div class="level-select-container glass">
+            <h2>Choose Your Difficulty</h2>
+            <div class="level-buttons">
+                <button class="level-btn easy neon-btn" onclick="startQuiz('easy')">
+                    <span class="level-icon">🌱</span>
+                    <span class="level-name">Easy</span>
+                    <span class="level-desc">Basic Verbs</span>
+                </button>
+                <button class="level-btn medium neon-btn" onclick="startQuiz('medium')">
+                    <span class="level-icon">🔥</span>
+                    <span class="level-name">Medium</span>
+                    <span class="level-desc">Intermediate</span>
+                </button>
+                <button class="level-btn hard neon-btn" onclick="startQuiz('hard')">
+                    <span class="level-icon">💎</span>
+                    <span class="level-name">Hard</span>
+                    <span class="level-desc">Advanced</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="verb-quiz-game" class="page">
+        <div class="game-header">
+            <button class="nav-btn back-btn" onclick="exitGame()">✖ Quit</button>
+            <h2 id="quiz-level-display">Easy Mode</h2>
+            <div class="header-controls">
+                <button class="nav-btn pause-btn" onclick="pauseGame()">⏸</button>
+            </div>
+        </div>
+        
+        <div class="quiz-container glass">
+            <div class="quiz-progress-bar">
+                <div id="quiz-progress" class="quiz-progress-fill"></div>
+            </div>
+            
+            <div class="quiz-stats">
+                <div class="stat-box">
+                    <span class="stat-label">Question</span>
+                    <span id="quiz-counter" class="stat-value">1/10</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Score</span>
+                    <span id="quiz-score" class="stat-value">0</span>
+                </div>
+                <div class="stat-box timer-box">
+                    <span class="stat-label">Time</span>
+                    <div class="timer-bar-container">
+                        <div id="timer-bar" class="timer-bar"></div>
+                    </div>
+                    <span id="timer-text" class="stat-value">15s</span>
+                </div>
+            </div>
+
+            <div id="quiz-question" class="question-box">
+                <p class="question-text">Question text here?</p>
+            </div>
+
+            <div id="quiz-options" class="options-grid">
+                <!-- Options injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section id="verb-quiz-result" class="page">
+        <div class="result-container glass">
+            <div id="result-animation" class="result-animation"></div>
+            <h2 id="result-title">Quiz Complete!</h2>
+            <div class="result-score">
+                <span id="final-score" class="score-number">0</span>
+                <span class="score-total">/ 100</span>
+            </div>
+            <p id="result-message" class="result-message">Great job!</p>
+            
+            <div id="review-section" class="review-section">
+                <h3>📖 Answer Review</h3>
+                <div id="review-list" class="review-list"></div>
+            </div>
+
+            <div class="result-buttons">
+                <button class="neon-btn" onclick="restartGame()">🔄 Play Again</button>
+                <button class="neon-btn secondary-btn" onclick="navigateTo('homepage')">🏠 Home</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PUZZLE SECTION -->
+    <section id="puzzle-select" class="page">
+        <div class="game-header">
+            <button class="nav-btn back-btn" onclick="navigateTo('homepage')">← Back</button>
+            <h2>🧩 Fairytale Puzzle</h2>
+            <div class="header-controls">
+                <button class="nav-btn home-btn" onclick="navigateTo('homepage')">🏠</button>
+            </div>
+        </div>
+        <div class="level-select-container glass">
+            <h2>Choose Your Difficulty</h2>
+            <div class="level-buttons">
+                <button class="level-btn easy neon-btn" onclick="startPuzzle('easy')">
+                    <span class="level-icon">📗</span>
+                    <span class="level-name">Easy</span>
+                    <span class="level-desc">3 Parts</span>
+                </button>
+                <button class="level-btn medium neon-btn" onclick="startPuzzle('medium')">
+                    <span class="level-icon">📕</span>
+                    <span class="level-name">Medium</span>
+                    <span class="level-desc">4 Parts</span>
+                </button>
+                <button class="level-btn hard neon-btn" onclick="startPuzzle('hard')">
+                    <span class="level-icon">📙</span>
+                    <span class="level-name">Hard</span>
+                    <span class="level-desc">Full Story</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="puzzle-game" class="page">
+        <div class="game-header">
+            <button class="nav-btn back-btn" onclick="exitGame()">✖ Quit</button>
+            <h2 id="puzzle-title-display">Story Title</h2>
+            <div class="header-controls">
+                <button class="nav-btn pause-btn" onclick="pauseGame()">⏸</button>
+            </div>
+        </div>
+        
+        <div class="puzzle-container glass">
+            <div class="puzzle-info">
+                <div class="stat-box">
+                    <span class="stat-label">Score</span>
+                    <span id="puzzle-score" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Mistakes</span>
+                    <span id="puzzle-mistakes" class="stat-value">0</span>
+                </div>
+            </div>
+            
+            <p class="puzzle-instruction">👆 Drag and drop the story parts into the correct order: <strong>Orientation → Complication → Resolution → Re-orientation</strong></p>
+            
+            <div id="puzzle-shuffled" class="puzzle-slots source-slots">
+                <h4>Story Pieces (Drag These)</h4>
+                <div id="shuffled-pieces" class="pieces-container"></div>
+            </div>
+
+            <div id="puzzle-order" class="puzzle-slots target-slots">
+                <h4>Correct Order (Drop Here)</h4>
+                <div class="target-area" id="target-slot-0">
+                    <span class="slot-label">1️⃣ Orientation</span>
+                    <div class="drop-zone" data-slot="0"></div>
+                </div>
+                <div class="target-area" id="target-slot-1">
+                    <span class="slot-label">2️⃣ Complication</span>
+                    <div class="drop-zone" data-slot="1"></div>
+                </div>
+                <div class="target-area" id="target-slot-2">
+                    <span class="slot-label">3️⃣ Resolution</span>
+                    <div class="drop-zone" data-slot="2"></div>
+                </div>
+                <div class="target-area" id="target-slot-3">
+                    <span class="slot-label">4️⃣ Re-orientation</span>
+                    <div class="drop-zone" data-slot="3"></div>
+                </div>
+            </div>
+
+            <button id="submit-puzzle-btn" class="neon-btn submit-btn" onclick="submitPuzzle()">✅ Check Answer</button>
+        </div>
+    </section>
+
+    <section id="puzzle-result" class="page">
+        <div class="result-container glass">
+            <div id="puzzle-result-animation" class="result-animation"></div>
+            <h2 id="puzzle-result-title">Puzzle Complete!</h2>
+            <div class="result-score">
+                <span id="puzzle-final-score" class="score-number">0</span>
+                <span class="score-total">/ 100</span>
+            </div>
+            <p id="puzzle-result-message" class="result-message">Well done!</p>
+            
+            <div class="result-buttons">
+                <button class="neon-btn" onclick="restartGame()">🔄 Play Again</button>
+                <button class="neon-btn secondary-btn" onclick="navigateTo('homepage')">🏠 Home</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pause Modal -->
+    <div id="pause-modal" class="modal">
+        <div class="modal-content glass">
+            <h2>⏸ Game Paused</h2>
+            <div class="modal-buttons">
+                <button class="neon-btn" onclick="resumeGame()">▶ Resume</button>
+                <button class="neon-btn secondary-btn" onclick="restartGame()">🔄 Restart</button>
+                <button class="neon-btn secondary-btn" onclick="navigateTo('homepage'); resumeGame()">🏠 Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div id="instructions-modal" class="modal">
+        <div class="modal-content glass">
+            <h2 id="instructions-title">📖 How to Play</h2>
+            <div id="instructions-content" class="instructions-content"></div>
+            <button class="neon-btn" onclick="closeInstructions()">🚀 Let's Go!</button>
+        </div>
+    </div>
+
+    <!-- Celebration Overlay -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
