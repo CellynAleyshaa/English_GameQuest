@@ -965,10 +965,8 @@ function renderShuffledPieces() {
         piece.className = 'piece';
         piece.draggable = true;
         piece.dataset.partId = part.id;
-        piece.innerHTML = `
-            <span class="piece-label">${part.id.replace('-', ' ').toUpperCase()}</span>
-            <span class="piece-text">${part.text.substring(0, 100)}...</span>
-        `;
+        // REMOVED the piece-label span that showed the cyan text
+        piece.innerHTML = `<span class="piece-text">${part.text}</span>`;
         
         piece.addEventListener('dragstart', handleDragStart);
         piece.addEventListener('dragend', handleDragEnd);

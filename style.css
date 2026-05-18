@@ -1055,7 +1055,9 @@ body {
 
 .piece .piece-text {
     font-size: 0.95rem;
-    line-height: 1.5;
+    line-height: 1.6; /* slightly more breathing room */
+    text-align: left;
+    word-break: break-word; /* prevents long words from overflowing */
 }
 
 .target-area {
